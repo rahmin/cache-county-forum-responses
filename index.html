@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cache County Community Forum — Themed Responses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#23291f; --ink-soft:#4c5346; --paper:#f2f3ee; --card:#fbfbf7;
+  --line:#dcded3; --sage:#6f7d5a; --slate:#41627a; --slate-soft:#5c7d95;
+  --wheat:#b8873b; --wheat-soft:#efe4cd;
+  --shadow:0 1px 0 rgba(35,41,31,.04), 0 8px 24px -18px rgba(35,41,31,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:96px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Hanken Grotesk",system-ui,sans-serif; font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px; margin:0 auto; padding:0 24px 96px}
+
+/* Masthead */
+.mast{padding:64px 0 34px; border-bottom:2px solid var(--ink)}
+.eyebrow{
+  font-family:"Spline Sans Mono",monospace; font-size:12px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--slate); margin:0 0 18px;
+}
+.mast h1{
+  font-family:"Fraunces",serif; font-weight:500; font-size:clamp(34px,6vw,58px);
+  line-height:1.02; letter-spacing:-.01em; margin:0 0 16px;
+}
+.mast h1 em{font-style:italic; color:var(--sage)}
+.mast-meta{
+  display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:22px;
+  font-family:"Spline Sans Mono",monospace; font-size:13px; color:var(--ink-soft);
+}
+.mast-meta b{color:var(--ink); font-weight:600}
+.lede{
+  margin:26px 0 0; max-width:62ch; color:var(--ink-soft); font-size:16.5px;
+}
+
+/* Legend */
+.legend{
+  display:flex; flex-wrap:wrap; align-items:center; gap:20px;
+  margin:28px 0 0; padding:14px 18px; background:var(--card);
+  border:1px solid var(--line); border-radius:12px; font-size:13.5px; color:var(--ink-soft);
+}
+.legend .lg{display:flex; align-items:center; gap:9px}
+.legend .tw{width:52px}
+.legend .mult{position:static; transform:none}
+.legend b{color:var(--ink)}
+
+/* Sticky question nav */
+.nav{
+  position:sticky; top:0; z-index:20; margin:0 -24px 8px; padding:12px 24px;
+  background:rgba(242,243,238,.86); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line); display:flex; gap:8px; overflow-x:auto;
+}
+.nav-chip{
+  flex:0 0 auto; text-decoration:none; color:var(--ink-soft);
+  border:1px solid var(--line); background:var(--card); border-radius:999px;
+  padding:7px 14px; display:flex; align-items:baseline; gap:8px; transition:.15s;
+}
+.nav-chip:hover{border-color:var(--sage); color:var(--ink)}
+.nav-h{font-family:"Spline Sans Mono",monospace; font-weight:600; font-size:12px; color:var(--slate)}
+.nav-t{font-size:13px; white-space:nowrap}
+
+.tools{display:flex; justify-content:flex-end; gap:8px; margin:16px 0 4px}
+.tbtn{
+  font-family:"Spline Sans Mono",monospace; font-size:12px; letter-spacing:.04em;
+  border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
+  border-radius:8px; padding:7px 12px; cursor:pointer; transition:.15s;
+}
+.tbtn:hover{border-color:var(--slate); color:var(--ink)}
+
+/* Question section */
+.q{padding:46px 0 8px; border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:none}
+.q-head{display:grid; grid-template-columns:auto 1fr auto; gap:0 20px; align-items:start}
+.q-handle{
+  font-family:"Spline Sans Mono",monospace; font-weight:600; font-size:13px;
+  color:#fff; background:var(--slate); border-radius:7px; padding:6px 9px; margin-top:6px;
+}
+.q-titles h2{
+  font-family:"Fraunces",serif; font-weight:500; font-size:clamp(22px,3.4vw,30px);
+  line-height:1.12; letter-spacing:-.01em; margin:0;
+}
+.q-sub{margin:6px 0 0; color:var(--ink-soft); font-size:15px}
+.q-stats{
+  font-family:"Spline Sans Mono",monospace; font-size:12px; color:var(--ink-soft);
+  white-space:nowrap; text-align:right; margin-top:8px;
+}
+.q-stats .qs-n{color:var(--ink); font-weight:600; font-size:14px}
+.q-stats .qs-dot{margin:0 5px; color:var(--line)}
+
+/* Theme ledger */
+.themes{margin-top:26px}
+.theme{
+  border:1px solid var(--line); background:var(--card); border-radius:12px;
+  margin-bottom:10px; box-shadow:var(--shadow); overflow:hidden;
+}
+.theme[open]{border-color:#cdd2c1}
+.theme summary{
+  list-style:none; cursor:pointer; display:grid;
+  grid-template-columns:120px 1fr auto auto; align-items:center; gap:16px;
+  padding:15px 18px;
+}
+.theme summary::-webkit-details-marker{display:none}
+.theme summary:focus-visible{outline:2px solid var(--slate); outline-offset:-2px; border-radius:12px}
+.tw{height:9px; background:#e9ebe1; border-radius:5px; overflow:hidden}
+.tw-fill{display:block; height:100%; background:linear-gradient(90deg,var(--sage),var(--slate-soft)); border-radius:5px}
+.also .tw{background:transparent}
+.tname{font-weight:600; font-size:16.5px; letter-spacing:-.005em}
+.also .tname{font-weight:500; color:var(--ink-soft); font-style:italic}
+.tcount{
+  font-family:"Spline Sans Mono",monospace; font-weight:600; font-size:13px;
+  color:var(--slate); background:#eef1ee; border-radius:6px; padding:3px 9px; min-width:34px; text-align:center;
+}
+.chev{width:11px; height:11px; border-right:2px solid var(--ink-soft); border-bottom:2px solid var(--ink-soft);
+  transform:rotate(45deg); transition:transform .18s; margin-right:2px}
+.theme[open] .chev{transform:rotate(-135deg)}
+.comments{
+  margin:0; padding:4px 20px 20px 20px; list-style:none;
+  border-top:1px solid var(--line);
+}
+.comments li{
+  position:relative; padding:9px 46px 9px 20px; border-bottom:1px solid #edefe6;
+  font-size:15px; color:var(--ink); line-height:1.5;
+}
+.comments li:last-child{border-bottom:none}
+.comments li::before{
+  content:""; position:absolute; left:2px; top:16px; width:7px; height:7px;
+  border-radius:50%; background:var(--wheat-soft); border:1.5px solid var(--wheat);
+}
+.mult{
+  position:absolute; right:16px; top:50%; transform:translateY(-50%);
+  font-family:"Spline Sans Mono",monospace; font-size:11px; font-weight:600;
+  color:var(--wheat); background:var(--wheat-soft); border-radius:5px; padding:2px 6px;
+}
+
+footer{margin-top:56px; padding-top:22px; border-top:1px solid var(--line);
+  font-size:13px; color:var(--ink-soft); font-family:"Spline Sans Mono",monospace}
+
+@media (max-width:640px){
+  .theme summary{grid-template-columns:64px 1fr auto auto; gap:11px; padding:13px 14px}
+  .tname{font-size:15px}
+  .q-head{grid-template-columns:auto 1fr; }
+  .q-stats{grid-column:1 / -1; text-align:left; margin-top:10px}
+  .nav{margin:0 -24px}
+}
+@media print{
+  .nav,.tools{display:none}
+  .theme{box-shadow:none; break-inside:avoid}
+  .comments{display:block!important}
+  details{open:true}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <p class="eyebrow">Participant Responses · Themed Data</p>
+    <h1>Cache County<br>Community Forum: <em>what residents said</em></h1>
+    <div class="mast-meta">
+      <span><b>Date</b> July 18, 2026</span>
+      <span><b>Place</b> Cache County, Utah</span>
+      <span><b>Format</b> In-person forum · 4 questions</span>
+    </div>
+    <p class="lede">Every comment participants shared, grouped under the themes that emerged. Each theme's bar shows how much it drew relative to the others in that question; open a theme to read the verbatim responses. A <b>&times;N</b> marks a response several people gave in the same words.</p>
+    <div class="legend">
+      <span class="lg"><span class="tw"><span class="tw-fill" style="width:78%"></span></span> <b>weight</b> = share of that question</span>
+      <span class="lg"><span class="tcount" style="min-width:0">12</span> <b>count</b> = responses in theme</span>
+      <span class="lg"><span class="mult" style="position:static;transform:none">&times;3</span> <b>= same wording repeated</b></span>
+    </div>
+  </header>
+
+  <nav class="nav"><a class="nav-chip" href="#Q1a"><span class="nav-h">Q1a</span><span class="nav-t">What do you value most?</span></a>
+<a class="nav-chip" href="#Q1b"><span class="nav-h">Q1b</span><span class="nav-t">How might AI affect those priorities?</span></a>
+<a class="nav-chip" href="#Q2"><span class="nav-h">Q2</span><span class="nav-t">What would you do about a community harm?</span></a>
+<a class="nav-chip" href="#Q3"><span class="nav-h">Q3</span><span class="nav-t">How do we make data-center decisions accountable?</span></a></nav>
+
+  <div class="tools">
+    <button class="tbtn" id="expand">Expand all</button>
+    <button class="tbtn" id="collapse">Collapse all</button>
+  </div>
+
+  
+    <section id="Q1a" class="q">
+      <div class="q-head">
+        <div class="q-handle">Q1a</div>
+        <div class="q-titles">
+          <h2>What do you value most?</h2>
+          <p class="q-sub">Thinking about family, neighborhood, workplace, and faith community.</p>
+        </div>
+        <div class="q-stats">
+          <span class="qs-n">7</span> themes
+          <span class="qs-dot">·</span>
+          <span class="qs-n">126</span> responses
+        </div>
+      </div>
+      <div class="themes">
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:100%"></span></span>
+            <span class="tname">Family and close relationships</span>
+            <span class="tcount">24</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Immediate family</li><li>Extended family</li><li>girlfriend</li><li>friends<span class="mult">&times;3</span></li><li>family<span class="mult">&times;4</span></li><li>Time with wife, kids self</li><li>Family current and future</li><li>Relationships with friends</li><li>Relationships with colleagues</li><li>Relationships</li><li>Having people I trust and love and who have my back and i&#x27;ll have their back if anything happens (people to rely on)</li><li>The joy and excitement of family and that it provides the environment to learn new things like compromise and sacrifice and important traits for a healthy society</li><li>The joy, satisfaction, and fulfillment of family</li><li>A good balance in work, family, faith, etc</li><li>Human connection</li><li>Wife and 2 dogs</li><li>Next generation, children</li><li>Creativity and human connection</li><li>Discussion, conversations with family, neighbors, friend</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:100%"></span></span>
+            <span class="tname">Freedom — speech, choice, and belief</span>
+            <span class="tcount">24</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Faith<span class="mult">&times;2</span></li><li>Freedom to make choices<span class="mult">&times;2</span></li><li>The ability to create the life one wants to create</li><li>Freedom of speech<span class="mult">&times;5</span></li><li>Freedom of expression</li><li>Being able to worship God</li><li>Constitutional freedoms<span class="mult">&times;2</span></li><li>autonomy</li><li>Religion</li><li>Freedom</li><li>Property rights</li><li>Faith as a way to get through things that are hard</li><li>Freedom to travel anywhere</li><li>Bodily autonomy</li><li>Faith and religion</li><li>Freedom to choose what I do</li><li>Moral Freedom and religious freedom - not be told what to teach or say</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:75%"></span></span>
+            <span class="tname">Community and belonging</span>
+            <span class="tcount">18</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>A safe community to live in</li><li>Connection with people</li><li>neighbors</li><li>Seeking to help those in need</li><li>Cross faith participation</li><li>Social interaction</li><li>Sense of community that has diversity</li><li>My neighborhood</li><li>Being in a Community</li><li>Feeling a sense of community, connection, and belonging</li><li>Loving where you live, and having strong roots</li><li>Being apart of a community<span class="mult">&times;2</span></li><li>Community neighborhood interaction - knowing the people around you, and introducing yourself personally</li><li>Public good - volunteering because you care about others</li><li>community</li><li>Community, being part of a team</li><li>A variety of people to share things</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:46%"></span></span>
+            <span class="tname">Safety and security</span>
+            <span class="tcount">11</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Safety, physical security, network of friends</li><li>Security for family</li><li>Security for work place</li><li>Safe workplace and neighborhood<span class="mult">&times;2</span></li><li>Food and shelter</li><li>Security for family - financial</li><li>Safety and cleanliness in the community, air quality, water quality</li><li>Many places have signs that say its not safe to go outside today but here we have it pretty good - worry about having to move and farmland is sold off</li><li>Safety</li><li>Providing for my family - costs</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:71%"></span></span>
+            <span class="tname">Access to knowledge and civic participation</span>
+            <span class="tcount">17</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Being educated</li><li>Being involved at university</li><li>Being involved politically</li><li>Agency (enabling people to do things and have access to information)</li><li>Access to unfiltered information</li><li>Knowledge and truth<span class="mult">&times;2</span></li><li>Draft legislation and policy for the larger population instead of just personal views</li><li>Being involved</li><li>Education</li><li>Education - of all sorts, sharing ideas and knowledge</li><li>Access to information</li><li>Access - equal and open</li><li>democracy</li><li>City council meetings</li><li>Government and leadership</li><li>Civic engagement</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:33%"></span></span>
+            <span class="tname">Environment and natural resources</span>
+            <span class="tcount">8</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Natural wealth and nature</li><li>The place you live is important, the environmental aspect, feeling a connection to it</li><li>Clean air and water</li><li>Dependant Wells and septic and new wells take from others&#x27; water</li><li>Farmland - we need to eat</li><li>environment</li><li>Garden, the environment in Cache Valley</li><li>Welcoming Cache Valley nature</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:33%"></span></span>
+            <span class="tname">Trust, privacy, and honesty</span>
+            <span class="tcount">8</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Agreeable disagreement</li><li>Who do you trust, trust is important</li><li>Privacy in the workplace</li><li>Privacy<span class="mult">&times;2</span></li><li>honesty</li><li>transparency</li><li>Cameras at places like Lowe&#x27;s, Home Depot</li></ul>
+        </details>
+        <details class="theme also">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:0%"></span></span>
+            <span class="tname">Also mentioned</span>
+            <span class="tcount">16</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Voluntary social isolation is a concern</li><li>Personal interaction versus tech</li><li>Business</li><li>Meaning</li><li>Fulfillment from work and being able to learn from/at it</li><li>Creativity</li><li>Be valued and valuable</li><li>Individual flourishing and development</li><li>Moats of development are created</li><li>Job markets</li><li>economy</li><li>Getting out of your comfort zone</li><li>Some teachers are using AI well - it is enabling them to do more teaching</li><li>others are using it poorly</li><li>Students are using it too much</li><li>technology</li></ul>
+        </details></div>
+    </section>
+
+    <section id="Q1b" class="q">
+      <div class="q-head">
+        <div class="q-handle">Q1b</div>
+        <div class="q-titles">
+          <h2>How might AI affect those priorities?</h2>
+          <p class="q-sub">For better or worse.</p>
+        </div>
+        <div class="q-stats">
+          <span class="qs-n">10</span> themes
+          <span class="qs-dot">·</span>
+          <span class="qs-n">210</span> responses
+        </div>
+      </div>
+      <div class="themes">
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:100%"></span></span>
+            <span class="tname">AI as a helpful tool in daily life</span>
+            <span class="tcount">45</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Can help better communicate with others</li><li>Can help small businesses compete with big companies and there are a lot of small businesses in the Valley</li><li>Can help better business communication</li><li>Use to check math in my business</li><li>Can give me ideas on how to approach a problem in my business</li><li>It helps me with ideas on how to say things in my business</li><li>It helps me advertise my business</li><li>It can reach a lot of people</li><li>It can help people get out of isolation</li><li>It can expand our notion of who we are by giving us a mirror</li><li>It can push us to be more critical of who we really are</li><li>AI can be very customizable and could help tutor students at the level they&#x27;re at</li><li>AI allows users to do a greater amount or variety of task/work</li><li>AI can help users learn new skills and information</li><li>AI can help users generate ideas and plans for family needs</li><li>AI could give more information and provide answers to specific questions in daily life</li><li>Provides health expectations and diagnoses for things we wouldn&#x27;t recognize ourselves</li><li>AI could help parents with childcare and provide new ideas of activities to incorporate with them</li><li>AI could be used as a tool for struggling students in school</li><li>Didn&#x27;t enjoy working at a big company because they didn&#x27;t feel like they were valued personally - AI allows people to start smaller companies and compete with the larger ones especially people who might not have had access to the resources previously</li><li>It is a good tool to expound creativity but it doesn&#x27;t work that way in art and music</li><li>application can solve climate problems</li><li>Better Google</li><li>Physical therapy advice</li><li>Access to more information</li><li>Broadens accessibility</li><li>If you know how to check accuracy, better accessibility</li><li>Identified complex medical issues - take conclusion to doctor</li><li>Hope for health research</li><li>More affordability when you can start in a certain direction in healthcare</li><li>Low cost</li><li>Point you in the right direction</li><li>Competence in math, coding</li><li>Get through roadblocks of coding easier</li><li>Points out problems faster</li><li>Problem solving</li><li>Having a roadblock helps students find solutions</li><li>ChatGPT helped catch me up on roadblocks</li><li>AI tools on phone - increase understanding and learning things daughter might not have before</li><li>Learning new areas never touched before b/c scared of learning curve</li><li>Boost productivity</li><li>Analyze data</li><li>Code vaguely well</li><li>Getting better and better</li><li>Can be powerful</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:78%"></span></span>
+            <span class="tname">AI stepping in for human relationships</span>
+            <span class="tcount">35</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>AI can affect connection between family members</li><li>AI is being used as a way to fill human connection</li><li>AI takes people away from others by consuming their time</li><li>instant gratification</li><li>AI is being used to try and quell loneliness</li><li>AI is being used as therapy</li><li>Kids going to AI for relationship advice</li><li>Kids developing relationships with AI</li><li>It can isolate us by encouraging people to use phones instead of talk to each other</li><li>It hollows out communities</li><li>Replaces relationships</li><li>Social isolation</li><li>Idealizes the virtual over the real</li><li>Discourages community</li><li>Because the goal of AI is engagement, it can lead to lower engagement in family</li><li>As more things (like AI, and AI powered algorithms) get better at capturing our attention it takes time away from family</li><li>Those who are lonely or vulnerable may outsource relationships to AI</li><li>Because AI can be a one-to-one relationship between AI and user, it takes away from relationships to humans and narrows information channels</li><li>Minimizes human connection due to having relationships with robots instead of in real life</li><li>AI isn&#x27;t delicate and doesn&#x27;t take humans and human emotions into consideration</li><li>Creates more disengagement</li><li>People are talking less because AI can help with anything - started with pandemic because everyone was separate</li><li>More and more people replace AI with real friends and turning to it instead of counseling and therapy</li><li>In nursing homes they can have chat bots</li><li>Doctors use it to ask patients things they wouldn&#x27;t normally or when they are on vacation but limits in person interaction</li><li>It&#x27;s hard to get a real doctor because they give you online sources and automated phone calls making it hard to talk to a real person and a real doctor</li><li>Don&#x27;t use as therapist</li><li>Negatively impacts community connection</li><li>If you ask a computer, you don&#x27;t need to ask a person</li><li>Chat group text, instead of asking chatgpt question, ask your friends</li><li>Don&#x27;t use as therapy</li><li>Spending more time with tech instead of people</li><li>Proactive doing things that don&#x27;t rely on AI</li><li>Don&#x27;t use as therapy or relationship</li><li>Adults model prioritizing connection</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:76%"></span></span>
+            <span class="tname">Learning and thinking skills eroding</span>
+            <span class="tcount">34</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Affecting school curriculum by trying to integrate AI</li><li>Affecting how students test at school to prove they learned something</li><li>AI is affecting how people learn</li><li>AI allows people to not actually retain anything they are supposed to be learning</li><li>Kids relying on AI to get through school are not actually learning things so the return on investment is not good</li><li>Can kill curiosity</li><li>Does easy access limit or stop curiosity</li><li>Foundational skill of searching for truth</li><li>Limiting our own creativity and intelligence</li><li>Limiting our own critical thinking</li><li>Not realizing or knowing past history</li><li>It hinders my children from learning to do math themselves</li><li>It discourages people from thinking of viable opportunities</li><li>Encourages deskilling</li><li>Cognitive offloading</li><li>Hinders learning</li><li>AI can reinforce existing beliefs and erode critical thinking</li><li>The barrier to information puts the purpose and value of higher education in question</li><li>Harms our access to knowledge and information in the education system</li><li>Promotes a loss in critical thinking skills in individuals</li><li>Could be used as a crutch in school and prevents learning for students</li><li>Flourishing development - AI has the potential to improve it but it takes work so many use it to cognitive offload and takes away the ability to critical think</li><li>Study was done that shows they have lower critical skills because they are using the tools to outsource</li><li>On instagram someone said that it was a concern that google automatically shows the AI answers so people don&#x27;t search for answers</li><li>Impacts education</li><li>Using to do homework short changes learning</li><li>Worry about not learning fundamentals first</li><li>Students fed a perfect path to their education</li><li>Evolution of atrophy of skills</li><li>Don&#x27;t do hw for kids</li><li>Don&#x27;t have writing and reading skills</li><li>Don&#x27;t have textual analysis</li><li>Need to have a basis of pitfalls</li><li>Trained how to use accurately and still think for themself</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:51%"></span></span>
+            <span class="tname">Harder to know what&#x27;s true</span>
+            <span class="tcount">23</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Rise of misinformation and then results</li><li>People believing misinformation through instinct, emotions</li><li>Truth is personal</li><li>Having to find truth</li><li>Having to fact check with multiple resources</li><li>Who do you believe</li><li>Algorithms are subconsciously interfering or changing perspectives</li><li>Losing transparency</li><li>Knowing the sources</li><li>Will lead to unreliable information wasting my time</li><li>Lawyers are submitting briefs with fake cases</li><li>It hallucinates</li><li>AI can control thought, edit information, or be incorrect</li><li>The quality and credibility of information is at a lower standard when produced by AI which can affect education quality</li><li>Obvious AI use can make things look less credible</li><li>AI can allow more access to information with the caveat of less transparency in information gathering processes</li><li>AI could affect access to reliable information and the ability to synthesize</li><li>Trust in AI - did a study on different travel itineraries from other many websites compared to AI and many people trusted AI&#x27;s Itineraries more than other websites like Tripadvisor even with false information because they trusted it more than even government sources</li><li>AI in culture and art and music not authentic</li><li>Creates fake movie trailers and news articles and it spreads because it looks so real</li><li>More people will call and say AI said something that isn&#x27;t true</li><li>People base behavior on what is perceived to be real</li><li>People use to be able to update google but now AI will just say the false information</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:36%"></span></span>
+            <span class="tname">Jobs and economic disruption</span>
+            <span class="tcount">16</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Those using AI in school are not as qualified for positions as those who didn&#x27;t</li><li>Employers may look for those who know how to use AI</li><li>Stocks are going up a lot because of AI</li><li>AI is going to be another thing people have to spend money on to use</li><li>The phrase &quot;AI is going to take our jobs&quot;</li><li>Have to think about what jobs are AI-proof</li><li>Family - affects jobs and possibly replacing people, people train for years and then AI just takes the jobs. Also concern for future kids</li><li>Marketing - might not replace people but possibly need only 1 instead of 4 and only have to pay 1 person to do the job instead of 4</li><li>Believe in companies that help its people thrive and the companies will hurt when AI comes into play</li><li>AI will take care of so much that we get more time but there is a real need for people to feel valued and feel like they are important</li><li>People like to have a role in society and they are contributing - How do we retrain them?</li><li>High entrepreneur value</li><li>Reducing the amount of student loans and reduces people going into medical school and AI is going to keep making this worse</li><li>Artists and creators might suffer</li><li>Impacts on jobs</li><li>prices/costs</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:20%"></span></span>
+            <span class="tname">Data centers harming environment and community</span>
+            <span class="tcount">9</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Data centers create noise and water pollution affecting the community and environment</li><li>Power bills increase for the community</li><li>A big one is family, nature, and area that is clean that you get to appreciate - AI might affect this because the data centers might affect the natural environments</li><li>Data Center - felt all of a sudden brought on the public and it affects the community and make them upset and damages the relationships</li><li>Agency was on a lot of lists and the data center being all of a sudden takes the ability to choose</li><li>Data center worries</li><li>Natural gas, power bills increasing</li><li>Paying for infrastructure costs</li><li>Agreement where utility upgrade costs are not going to communities</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:29%"></span></span>
+            <span class="tname">Who controls AI and lack of regulation</span>
+            <span class="tcount">13</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Companies and politicians only want us to use AI so that they can make more money</li><li>When the internet was new, it had no regulation. With AI being relatively new, it too has no regulation</li><li>The people who develop the technology don&#x27;t have my best interests at heart</li><li>It enriches those who control it</li><li>It is built on a social medea structure seeking attention</li><li>It robs us of agency</li><li>No federal regulation</li><li>Designed to capture your attention</li><li>Decisions may be outsourced to AI</li><li>Should the government be able to limit what people can do with it</li><li>&quot;Reverse centaur&quot; - you benefit the machine, instead of machine benefiting you</li><li>Can affect our ability to be autonomous</li><li>AI allows more criminal activity on a much greater scale and targets smaller cities</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:29%"></span></span>
+            <span class="tname">Privacy and data used without consent</span>
+            <span class="tcount">13</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>People can use AI to generate pornographic images</li><li>People can take your images off the internet and use AI to generate images of you. Your kids. Anyone</li><li>Being profiled</li><li>It knows everything about me</li><li>It can threaten my privacy</li><li>It can threaten the privacy of my clients</li><li>It uses people as a trainer for its growth</li><li>AI can increase consumer spending by using information its gathered</li><li>Hurts connections with data companies and employers in relation to relaying information</li><li>AI doesn&#x27;t regulate privacy for everything use it for</li><li>Destroy privacy</li><li>Where is data coming from</li><li>Accuracy and privacy</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:9%"></span></span>
+            <span class="tname">Concern about AI dependency</span>
+            <span class="tcount">4</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>It feels like AI infiltrates every aspect of life</li><li>AI is being used by everyone whether they know it or not</li><li>Become reliant on it and if it goes away people will be helpless</li><li>Having constant stimulation isn&#x27;t good for humans and creates more anxiety and depression</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:11%"></span></span>
+            <span class="tname">Effects on identity, autonomy, and meaning</span>
+            <span class="tcount">5</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Finding our own identity</li><li>Displacement of meaning</li><li>AI is so similar to the internet</li><li>Mental health shift</li><li>AI could hurt individuality in information</li></ul>
+        </details>
+        <details class="theme also">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:0%"></span></span>
+            <span class="tname">Also mentioned</span>
+            <span class="tcount">13</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>AI can undermine childhood development</li><li>Seems women more than men are against AI</li><li>Removes friction</li><li>We&#x27;re not using it for solving problems</li><li>Objectively be bad/harmful</li><li>training</li><li>AI cause of problems or accelerant of problems</li><li>Social problems being amplified</li><li>Generation gap beliefs ? worsening</li><li>The jump from no internet to internet is less big than the jump from internet to AI</li><li>The AI boom is like the internet boom</li><li>The growth of AI is a lot quicker than the growth of the internet</li><li>Companies and politicians only want us to use AI so that they can make more money</li></ul>
+        </details></div>
+    </section>
+
+    <section id="Q2" class="q">
+      <div class="q-head">
+        <div class="q-handle">Q2</div>
+        <div class="q-titles">
+          <h2>What would you do about a community harm?</h2>
+          <p class="q-sub">Actions you&#x27;d take today if something happening locally seemed harmful.</p>
+        </div>
+        <div class="q-stats">
+          <span class="qs-n">9</span> themes
+          <span class="qs-dot">·</span>
+          <span class="qs-n">139</span> responses
+        </div>
+      </div>
+      <div class="themes">
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:100%"></span></span>
+            <span class="tname">Going to the source for real information</span>
+            <span class="tcount">31</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Looking up government data for information</li><li>Looking up academic data for information</li><li>Be well educated on reliable sources</li><li>vet information carefully</li><li>Study the structures of power that will be affected</li><li>Make the process of doing research easier so people are more easily educated</li><li>Especially make local information more readily available</li><li>In an age where information is so easily accessible, it is weirdly hard to get the right information</li><li>Get to know what is going on</li><li>Helping people consider several sources before reacting</li><li>I would rely on information from a human being</li><li>I get my information from people on the ground</li><li>Go to the source and get the real information, not just what AI or google or your friend says</li><li>Go to the source for information and make sure your information is correct</li><li>I&#x27;d go directly to the source to determine what the issue is, whether that&#x27;s the zoning committee or the council</li><li>First action would be to learn as much information as possible - often finds actions are taken without all the knowledge</li><li>After 2020 I don&#x27;t trust a lot of the News sources anymore I want to know what is happening in my local community</li><li>Try to look at sources that have been around for a while</li><li>Trusted information - Hard copies preferred because things on the internet can be changed and updated</li><li>Look many sources and many perspectives</li><li>Multiple internet sources and read from both sides very left and right. Additionally going to see what other peoples ideas and thoughts are</li><li>On national level things going to sources outside of the US because you get a much different picture</li><li>Use a variety of sources to get the information</li><li>Get good information, sources</li><li>Good journalism</li><li>Making informed decisions is hard, but possible work</li><li>Get balanced media</li><li>Look for other sources</li><li>Have a really good argument</li><li>Look for needs</li><li>I would make a film with verified information about the issue</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:39%"></span></span>
+            <span class="tname">Distrust that engaging actually changes anything</span>
+            <span class="tcount">12</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Exhaustion with all current issues hinders my motivation to act on new issues</li><li>I would like to know when people in government are corrupted by businesses</li><li>I would like to know why corruption happening so easily</li><li>I get discouraged about going to council meetings because they can be so chaotic</li><li>I get discouraged with local government meetings because it seems like the conclusions are forgone</li><li>I have no trust in my local leaders</li><li>I would post on social media but sometimes it feels pretty useless like you&#x27;re screaming into a void</li><li>Rezone for a property with a big agricultural land and wanted to do storage units many people said it was a bad idea but it was decided that they would be built - so even when community has a common idea of what is wanted the elected officials often have a bigger impact</li><li>I would want my voice to be more heard because I&#x27;ve reached out to senators and I have even talked face to face and they just say to text or email and then they never get back</li><li>I do trainings and conferences and talks to try and get my voice heard - feels like a losing battle</li><li>I feel like protests maybe don&#x27;t move the needle at all and just polarize the other side</li><li>I thought about going to some protests but it was kind of a polarized issue and I was kind of scared</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:45%"></span></span>
+            <span class="tname">Personal stakes drive whether people act</span>
+            <span class="tcount">14</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>If things are harmful to family kids it will really motivate me to get involved</li><li>Fear would motivate to get involved</li><li>I care about how people are treated no matter who they are/ sense of justice</li><li>Hiking motivates me to ask for preservation of national parks from exploitation</li><li>I am motivated by desire to preserving my home and yard, my lifestyle</li><li>I am motivated to preserve my job and career</li><li>I am motivated preserve opportunities for my children</li><li>To motivate me it would take anything that involves freedom, community, family and I don&#x27;t get involved in everything because I don&#x27;t want to be too overbearing</li><li>I will definitely get involved if it affects me directly</li><li>Family, security, and environmental impacts will motivate me</li><li>What motivates me is ultimately threats to my views on my country, lifestyle, and liberties</li><li>An example is how does voters information help anyone and that is a threat to our livelihood and personal rights</li><li>Feel like you have an impact on something that means something to you</li><li>Focus on freedom and fairness</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:58%"></span></span>
+            <span class="tname">Talking directly with friends, family, and neighbors</span>
+            <span class="tcount">18</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Encouraging others who don&#x27;t usually get involved to get involved</li><li>Have conversations with neighbors and communities to spread information and incite action</li><li>Be open to other opinions when talking with others and aim to find common ground</li><li>To get my voice heard, I would talk to people face to face since I&#x27;m not big on social media</li><li>Mostly, I text or send an email my friends and family (the people in my inner circle) to get them informed</li><li>I would tell as many people as I could to get them to care - but you unfortunately can only do so much</li><li>Been very upset and didn&#x27;t agree with some decisions made but they are my neighbors and friends</li><li>Connections and relationships</li><li>Facilitate a conversation</li><li>Talk about issues</li><li>Conversations help with information</li><li>Connection helps us be heard</li><li>Have informed discussions</li><li>Talk to friends, neighborhood</li><li>Talk to someone involved</li><li>Have discussions</li><li>Talk with people with different perspectives</li><li>Share ideas</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:55%"></span></span>
+            <span class="tname">Organizing or joining collective action</span>
+            <span class="tcount">17</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Create a group of people who must be listened to</li><li>affiliate with a group that can’t be ignored</li><li>Create a sense of community</li><li>Figure out how to influence things far beyond one’s immediate community</li><li>Become a county delegate<span class="mult">&times;2</span></li><li>Become a state delegate</li><li>Build a movement in cache county that is popular enough to get it into a position of change</li><li>Joining groups or organizations that might help</li><li>I volunteer in my community</li><li>Make financial, time, or other resource donations to institutions that are addressing the issue</li><li>Organize and attend physical groups and/or protests</li><li>join a group of like minded people</li><li>We got used to doing our own thing, so actively work together</li><li>Join a group</li><li>Connect with others who think about issues and care</li><li>Bring people together who have shared goals, similar concerns, even if don&#x27;t agree</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:26%"></span></span>
+            <span class="tname">Contacting elected officials directly</span>
+            <span class="tcount">8</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Contacted my representatives through email</li><li>Contacted my representatives by phone</li><li>Reach out to members of local council</li><li>Share solutions that could be considered by those in charge</li><li>Go to the athletic department and complain about student seating</li><li>I would write a letter to outline and propose my concerns</li><li>Ask questions of leaders, people who have information</li><li>Write letters</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:32%"></span></span>
+            <span class="tname">Showing up to public meetings</span>
+            <span class="tcount">10</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Go to local caucuses<span class="mult">&times;2</span></li><li>Go to town halls</li><li>Go to City Council meetings</li><li>Ask questions</li><li>Share thoughts</li><li>Just being here today</li><li>I would show up to a city council meeting - even though I hate going to those</li><li>I will go to the counsel meeting to get my voice heard and I don&#x27;t want to just be a doormat and let things happen</li><li>Show up to meetings, get involved</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:35%"></span></span>
+            <span class="tname">Civil, humanizing dialogue across differences</span>
+            <span class="tcount">11</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Don&#x27;t talk over each other, yell at each other</li><li>Civil discourse s/b actually civil</li><li>Humanize, connect with what we all are - human</li><li>Strive to understand differences</li><li>Recognize shared humanity</li><li>Treat people as a human</li><li>Avoid identity terms that other</li><li>Help others use humanizing terms</li><li>&quot;They&#x27;re humans and they need help</li><li>&quot; Not making a choice for others</li><li>Civic discussions were more frequent in the past</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:35%"></span></span>
+            <span class="tname">Seeking out diverse viewpoints / avoiding echo chambers</span>
+            <span class="tcount">11</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Value open mindedness</li><li>Diversity gives different perspectives</li><li>Listen to both sides</li><li>Give and take of ideas</li><li>Staying open</li><li>Avoid echo chamber and lessen media</li><li>Avoid mono-culture</li><li>Avoid one view of choice</li><li>Avoid stereotypes</li><li>Let yourself be a combination of ideas</li><li>Have a sense of perspective</li></ul>
+        </details>
+        <details class="theme also">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:0%"></span></span>
+            <span class="tname">Also mentioned</span>
+            <span class="tcount">7</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Figure out how to actually make an impact</li><li>Actions might lead to more solutions</li><li>Don&#x27;t just expect that others will handle the issue</li><li>Something local</li><li>Care about issues that don&#x27;t affect me/ourselves</li><li>I would wave a magic wand - that would be the easiest option</li><li>work with influencers</li></ul>
+        </details></div>
+    </section>
+
+    <section id="Q3" class="q">
+      <div class="q-head">
+        <div class="q-handle">Q3</div>
+        <div class="q-titles">
+          <h2>How do we make data-center decisions accountable?</h2>
+          <p class="q-sub">Concrete actions to ensure transparency and accountability.</p>
+        </div>
+        <div class="q-stats">
+          <span class="qs-n">8</span> themes
+          <span class="qs-dot">·</span>
+          <span class="qs-n">147</span> responses
+        </div>
+      </div>
+      <div class="themes">
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:80%"></span></span>
+            <span class="tname">Give specific facts, not vague reassurances</span>
+            <span class="tcount">28</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>See a paper that describes all the resource usage without using adjectives. Such as, tell me how much it is going to use, not that it&#x27;s just going to use less</li><li>Want to know what data and why? A justification is needed</li><li>Tell us Will our privacy be respected? Is the information actually safe?</li><li>Tell us What contracts do you have and with who?</li><li>Tell me what data is stored in the other ones</li><li>Tell us Why are we doing it?</li><li>No clear story. No reason given</li><li>What are the benefits of the data center?</li><li>A list of exactly what is being stored</li><li>Data breaches are a serious concern and we want to know what will happen to our data and if we&#x27;ll get it back, because right now we aren&#x27;t hearing anything about it after a breach happens</li><li>Officials said they want to make Utah an AI Hub. They should let the public have a say on whether we want that or not. They say the benefit is economic growth. Show us the economic growth you project for us to see if it&#x27;s worth the impact it will have on things like or environment and resources</li><li>Share with public the background date</li><li>Share how it will impact all communities and at what level</li><li>What are the evaluation metrics being used</li><li>Transparency about the already established Data centers</li><li>Transparency about what it could do that would benefit or not benefit community</li><li>Require elected officials to publish versions of bills that use understandable language</li><li>Establish trusted sources of information about elected officials</li><li>Establish trusted sources of information about issues</li><li>Having a well-thought out and specific proposal</li><li>A document entailing the impact of data center-related decisions</li><li>Understand the need for it and the place for it - is Utah the right place for?</li><li>Many people don&#x27;t realize all of the resources that it takes - a lot of power and water</li><li>This is one of the fastest growing states and there are many areas who have no local water which is an issue</li><li>Data center vs tech campus definitions</li><li>Look at total capacity of</li><li>Look at energy/power usage</li><li>Report on water usage</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:100%"></span></span>
+            <span class="tname">Make input accessible to everyone</span>
+            <span class="tcount">35</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Create multiple opportunities for people to share</li><li>How to be more transparent or easier for people to find out the accurate information</li><li>Start a tic tock or instagram that informs more of the general public</li><li>use video to communicate</li><li>List of reliable experts who might be contacted with questions</li><li>Require elected officials to have a website where community members can ask questions</li><li>Require elected officials to have a website where community members can give input</li><li>Require elected officials to seek opinions from people who aren&#x27;t passionate about the issue</li><li>Require elected officials to seek opinions from people who may not be informed about the issues</li><li>Require elected officials to use AI queryable information</li><li>Find a way to broadcast the information regarding important public issues (like the data center)</li><li>Use social media or reporting to broadcast more openly the things they talk about and their positions on them</li><li>Create community curriculum that educates on and encourages awareness of government operations</li><li>Providing public notices to individuals at every base (newspapers, billboards, social media, etc.)</li><li>In Nibbly when there is something big they want to talk about they publish it, put out signs, and put up booths and lots of opportunities to engage the public and get the information out and I think they do really great</li><li>Utah public notice and everyone has to post their agenda&#x27;s to stay up to date</li><li>Have precedent set so other counties can give their input</li><li>Forum gets public opinion, but who can and will come</li><li>Phone polls, but who answers</li><li>Figure out a way to do opinion polls</li><li>Get public opinion</li><li>Hear the voice of public opinion</li><li>Mail in polls</li><li>Write your thoughts, send it in</li><li>Voice notes</li><li>Accessibility for older generation</li><li>Qr code to submit thoughts</li><li>Google form to submit thoughts</li><li>Don&#x27;t overdo it with forms</li><li>Options for older population</li><li>Don&#x27;t marginalize people</li><li>6 month survey of what the people think of them</li><li>Provide readily available public information</li><li>Minimum of a website of information (not just FB)</li><li>Support grassroots organizations</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:60%"></span></span>
+            <span class="tname">Create independent oversight with real consequences</span>
+            <span class="tcount">21</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Put a mechanism in place that reports on what services Box Elder has to give to those living in the county versus the data center</li><li>On a state level, see them put a mechanism in place to report on resource usage and the effect it will have on resource pricing</li><li>On a federal level, regulations for what can be stored and what data can be used</li><li>Congressionally look at what the uses of the data centers are and put boundaries on what data centers can and cannot use</li><li>Create an agreed upon amount of resources and have them report on how much they&#x27;ve used so that if they exceed that amount they suffer repercussions for that</li><li>There needs to be something that is keeping the owners of the data centers accountable for the resources, the space, the data and its safety, etc</li><li>How do we hold them accountable to what we agree to?</li><li>Should we go so far as to appoint a new official that is over things like AI and environment to help these issues?</li><li>Have approval at various levels, not just broad approval or disapproval</li><li>Require elected officials to use open source software</li><li>Create ombudsman system over AI and data centers</li><li>Create an independent state oversight committee for AI and data centers</li><li>Any out of the ordinary cases need to be highlighted</li><li>Relying on staff and experts and knowing what&#x27;s out there and keeping up on the land use trends - More of a state thing because many smaller cities don&#x27;t have the professional staff</li><li>No bending the rules</li><li>No circumventing with round about options</li><li>No empty promises</li><li>Have a public paper trail of approval for data centers</li><li>Freedom of information audits</li><li>Legal follow up for gaps in paper trail</li><li>Have to suspend decision for specified amount of time</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:51%"></span></span>
+            <span class="tname">Keep officials informed and free of special interests</span>
+            <span class="tcount">18</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Remind our elected officials that we elected them to be our representative voice, not that we elected them to make decisions for us</li><li>How do we make them listen to us?</li><li>At a local level we should have a requirement that the person we elect for things like county commissioner are educated on topics like AI and data centers, so that when they vote on these things they are informed about what they are voting on</li><li>Don&#x27;t assume the officials have all the information</li><li>important to have sources from the community</li><li>Transparency of outside influences</li><li>Find a way to discover if elected officials are voting according to the desires of their electorate</li><li>Make sure elected officials listen to the people and not special interests</li><li>Highlight financial motivations and sources, special interests</li><li>Getting trust from political officials</li><li>Local officials start the process of listening to the people</li><li>Financial disclosures<span class="mult">&times;2</span></li><li>Policy about financial disclosures</li><li>Endorsement logos/named backers on leaderheads</li><li>Live in state, live in region</li><li>Politicians have to live in the places where they&#x27;re making decisions</li><li>Remind leaders they made the decision</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:34%"></span></span>
+            <span class="tname">Engage the public early, all the way through</span>
+            <span class="tcount">12</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Make it easy for people to understand what is going on and how to be involved</li><li>Citizens Academy? Early in the process have public meetings informing what the process will look like and what resources it will take</li><li>Have a web site which lists all the steps, where they are in the process</li><li>Get people to pay attention and participate because there is a lot of publicly available information that is ignored</li><li>Make sure the notification process in place is being followed</li><li>Look at how they handled the box elder data center and not do that - lack of transparency and it happened very quickly</li><li>Explain the process and many get into the process late and then have to get caught up on what they missed because it will vary depending on the city/county</li><li>Let me know where do I get involved in instead of right when the decision is about to be made</li><li>Being open from day 1 and the very beginning with the step by step process</li><li>Residents get very angry because they come in in the middle without knowing what has been happening</li><li>Avoid move fast and break things</li><li>Follow a more stringent, public process</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:37%"></span></span>
+            <span class="tname">Give people real consent and choice</span>
+            <span class="tcount">13</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Ask, Are we willing to pay the price and use our natural resources, especially in Utah where it&#x27;s already limited just to &quot;store data&quot;</li><li>Have we asked the public if they are okay and consent to this data being stored?</li><li>A way for us to opt in or opt out of our info being stored in the data center</li><li>If the data center is supposed to be better than the data centers that already exist, compare the two and let us decide if that is better enough to be okay with creating it</li><li>Make referendums easier</li><li>People have no say and they claim they are being transparent</li><li>Make AI a choice</li><li>AI shouldn&#x27;t be the default</li><li>Opt in, not opt out</li><li>Don&#x27;t reverse policy against the will of the people</li><li>Stop pushing AI in everyday life</li><li>Consent of the public</li><li>Have obstacles for keeping AI less pervasive</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:23%"></span></span>
+            <span class="tname">Hold real meetings with follow-up answers</span>
+            <span class="tcount">8</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Have more than one meeting so you can hear from more than a few people</li><li>Have elected officials publicly answer the questions people have shared</li><li>For anything elected officials can&#x27;t answer, have them find the answers and come back in another meeting later giving those answers</li><li>Have experts in the field give more information and feedback in a public forum of the center impact, good or bad</li><li>Require elected officials to meet with people from the community like we are doing today</li><li>Require elected officials to hold public forums like this one</li><li>Require elected officials to meet the people in person</li><li>Holding a conversation to gather the input and opinions of people</li></ul>
+        </details>
+        <details class="theme">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:14%"></span></span>
+            <span class="tname">Report on long-term and future-generation impacts</span>
+            <span class="tcount">5</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>I&#x27;d like to know the long-term impacts and publish the pros and cons even if that means putting it out in the news organizations and being very honest</li><li>20 years from now is that data center still necessary or what will have changed</li><li>I&#x27;d like to see these elected officials look at the long-term approach</li><li>Report impacts for future generations</li><li>Environmental assessments for decades</li></ul>
+        </details>
+        <details class="theme also">
+          <summary>
+            <span class="tw"><span class="tw-fill" style="width:0%"></span></span>
+            <span class="tname">Also mentioned</span>
+            <span class="tcount">7</span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <ul class="comments"><li>Increase focus on issues that affect a lot of people</li><li>Create and share a common calendar, with a coordinated schedule - all cities etc, data center related meeting dates, approval dates, and so on - rationalize the process</li><li>It has to be built somewhere to support the needs that there are now</li><li>Where would be the best place to build them?</li><li>Avoid huge infrastructure projects</li><li>Stop building golf courses</li><li>Reverse Citizens United</li></ul>
+        </details></div>
+    </section>
+
+  <footer>Themed forum data · rendered for readability · all wording preserved verbatim.</footer>
+</div>
+<script>
+  const d = () => document.querySelectorAll('details.theme');
+  document.getElementById('expand').onclick = () => d().forEach(x => x.open = true);
+  document.getElementById('collapse').onclick = () => d().forEach(x => x.open = false);
+  window.addEventListener('beforeprint', () => d().forEach(x => x.open = true));
+</script>
+</body>
+</html>
