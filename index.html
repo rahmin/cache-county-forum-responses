@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cache County Community Forum — What residents said</title>
-<meta name="description" content="Every comment participants shared at the Cache County, Utah community forum on July 18, 2026, grouped under the themes that emerged across four questions.">
+<meta name="description" content="Every comment participants shared at the Cache County, Utah community forum on July 18, 2026, grouped by theme — followed by a catalogue of the actionable ideas residents put on the table.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geom:wght@400;500;600;700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -72,7 +72,7 @@
   .hero .eyebrow{margin-bottom:22px}
   .hero h1{font-size:clamp(36px,5.6vw,60px);max-width:17ch}
   .hero h1 em{font-style:normal;color:var(--pine)}
-  .hero .lede{font-size:clamp(17px,2vw,20px);max-width:60ch;margin:26px 0 0;color:var(--soft)}
+  .hero .lede{font-size:clamp(17px,2vw,20px);max-width:62ch;margin:26px 0 0;color:var(--soft)}
   .meta{
     display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:26px;
     font-family:"DM Mono",monospace;font-size:13px;color:var(--pine-soft);
@@ -83,10 +83,13 @@
   .stat .n{font-family:"Geom","Hanken Grotesk",sans-serif;font-size:32px;font-weight:600;color:var(--pine);line-height:1}
   .stat .l{font-family:"DM Mono",monospace;font-size:12px;color:var(--pine-soft);margin-top:6px;text-transform:uppercase;letter-spacing:.03em}
 
-  /* dark signature band — how to read */
-  .guide{background:var(--ink);color:var(--paper);padding:56px 0}
-  .guide h2{color:var(--paper);font-size:clamp(24px,3.2vw,32px);margin:14px 0 0;max-width:22ch}
-  .guide .intro{color:#e4c9b4;margin-top:16px;max-width:62ch;font-size:17px}
+  /* dark bands */
+  .band{background:var(--ink);color:var(--paper);padding:60px 0}
+  .band h2{color:var(--paper);font-size:clamp(26px,3.6vw,40px);margin:16px 0 0;max-width:20ch}
+  .band .intro{color:#e4c9b4;margin-top:18px;max-width:62ch;font-size:17.5px}
+  .band .stat{background:transparent;border-color:var(--line-on-dark)}
+  .band .stat .n{color:var(--gold)}
+  .band .stat .l{color:#c9a688}
   .guide-grid{
     display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:34px;
     background:var(--line-on-dark);border:1px solid var(--line-on-dark);border-radius:14px;overflow:hidden;
@@ -95,7 +98,7 @@
   .guide-item .demo{display:flex;align-items:center;min-height:26px;margin-bottom:14px}
   .guide-item h3{font-size:18px;color:var(--paper);margin-bottom:7px}
   .guide-item p{font-size:14.5px;color:#e4c9b4;line-height:1.55}
-  .guide .tw{width:74px;background:rgba(255,248,241,.16)}
+  .band .tw{width:74px;background:rgba(255,248,241,.16)}
   @media(max-width:760px){.guide-grid{grid-template-columns:1fr}}
 
   /* sticky question nav */
@@ -104,7 +107,7 @@
     background:rgba(255,248,241,.94);backdrop-filter:blur(8px);
     border-top:1px solid var(--line);border-bottom:1px solid var(--line);
   }
-  .qnav .wrap{display:flex;gap:10px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:thin}
+  .qnav .wrap{display:flex;align-items:stretch;gap:10px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:thin}
   .qchip{
     flex:0 0 auto;display:flex;align-items:baseline;gap:9px;text-decoration:none;
     background:var(--sand);color:var(--ink);border:1px solid transparent;border-radius:999px;
@@ -113,15 +116,18 @@
   .qchip:hover{border-color:var(--gold)}
   .qchip .h{font-family:"DM Mono",monospace;font-size:11.5px;font-weight:500;color:var(--gold-dark);text-transform:uppercase;letter-spacing:.04em}
   .qchip .t{white-space:nowrap}
+  .qchip.alt{background:transparent;border-color:var(--line)}
+  .qchip.alt .h{color:var(--pine)}
+  .qnav-sep{flex:0 0 auto;width:1px;background:var(--line);margin:3px 6px}
 
   .tools{display:flex;justify-content:flex-end;gap:10px;padding:20px 0 0}
 
   /* question sections */
   .q{padding:60px 0 64px;border-top:1px solid var(--line)}
   .q:first-of-type{border-top:none}
-  .q.tint-b{background:var(--paper-2)}
-  .q.tint-c{background:rgba(64,107,67,.05)}
-  .q.tint-d{background:rgba(238,80,59,.05)}
+  .q.tint-b,.part.tint-b{background:var(--paper-2)}
+  .q.tint-c,.part.tint-c{background:rgba(64,107,67,.05)}
+  .q.tint-d,.part.tint-d{background:rgba(238,80,59,.05)}
   .q-head{max-width:64ch;margin-bottom:34px}
   .q-head h2{font-size:clamp(26px,3.6vw,38px);margin:16px 0 0}
   .q-sub{margin-top:14px;color:var(--soft);font-size:18px}
@@ -180,10 +186,64 @@
     color:var(--gold-dark);background:var(--sand);border-radius:999px;padding:3px 9px;
   }
 
+  /* ---------- actionable ideas ---------- */
+  .key{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:32px;padding-top:26px;border-top:1px solid var(--line-on-dark)}
+  .key .k{display:flex;align-items:center;gap:11px;font-size:15px;color:#e4c9b4}
+  .key .k b{color:var(--paper);font-weight:600}
+  .key .dot-maybe{border-color:#c9a688}
+
+  .part{padding:60px 0 64px;border-top:1px solid var(--line)}
+  .part-head{max-width:70ch;margin-bottom:8px}
+  .part-head h2{font-size:clamp(25px,3.4vw,36px);margin:16px 0 0}
+  .pdesc{margin-top:14px;color:var(--soft);font-size:17.5px}
+  .pcount{
+    margin-top:16px;font-family:"DM Mono",monospace;font-size:12px;
+    color:var(--pine-soft);text-transform:uppercase;letter-spacing:.04em;
+  }
+  .pcount b{color:var(--pine);font-weight:500;font-size:14px}
+
+  .cluster{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin:16px 0;
+  }
+  .cl-head{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
+    gap:10px 20px;padding-bottom:14px;border-bottom:1px solid var(--line);
+  }
+  .cl-head h3{font-size:20px;letter-spacing:-.005em}
+  .actors{display:flex;flex-wrap:wrap;gap:6px}
+  .actor{
+    font-family:"DM Mono",monospace;font-size:11px;font-weight:500;
+    letter-spacing:.03em;border-radius:999px;padding:4px 11px;white-space:nowrap;
+  }
+  .a-state{color:#3F6B45;background:#E7EDE5}
+  .a-federal{color:#5B3E2A;background:#EFE6DC}
+  .a-county{color:#C0492F;background:#FBE7E0}
+  .a-oper{color:#6E645C;background:#EDEAE6}
+  .a-resident{color:#95610F;background:#F7EBD5}
+  .a-conv{color:#33685F;background:#E2EDEA}
+
+  .items{list-style:none}
+  .items li{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+  .items li:last-child{border-bottom:none}
+  .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;margin-top:8px}
+  .dot-now{background:var(--gold)}
+  .dot-maybe{background:transparent;border:1.5px solid var(--pine-soft)}
+  .itxt{font-size:16px;line-height:1.5;color:var(--deep)}
+  .echo{
+    display:inline-block;font-family:"DM Mono",monospace;font-size:10.5px;font-weight:500;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--gold-dark);background:var(--sand);
+    border-radius:999px;padding:2px 9px;margin-left:9px;vertical-align:2px;
+  }
+  .caveat{
+    margin-top:26px;max-width:64ch;font-size:15px;color:var(--pine-soft);
+    padding-left:16px;border-left:3px solid var(--line);
+  }
+
   /* footer */
   footer.site{padding:44px 0;border-top:1px solid var(--line);background:var(--paper)}
   footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:baseline}
-  footer.site .tag{font-size:14px;color:var(--pine-soft);max-width:44ch}
+  footer.site .tag{font-size:14px;color:var(--pine-soft);max-width:54ch}
   footer.site .links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
   footer.site .links a{color:var(--gold);text-decoration:none}
   footer.site .links a:hover{text-decoration:underline}
@@ -202,17 +262,20 @@
     .comments li{padding:11px 20px 11px 24px;font-size:15px}
     .mult{position:static;transform:none;display:inline-block;margin-left:8px}
     .stat{flex:1 1 44%;min-width:0}
+    .cluster{padding:18px 16px}
+    .cl-head{padding-bottom:12px}
+    .itxt{font-size:15px}
   }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .reveal{opacity:1;transform:none;transition:none}
+    .js .reveal{opacity:1;transform:none;transition:none}
     *{transition:none!important}
   }
   @media print{
-    header.site,.qnav,.tools,.guide{display:none}
+    header.site,.qnav,.tools,.band{display:none}
     body{background:#fff;font-size:12pt}
-    .q{break-inside:auto;padding:24px 0}
-    .theme{break-inside:avoid;border-color:#bbb}
+    .q,.part{break-inside:auto;padding:24px 0}
+    .theme,.cluster{break-inside:avoid;border-color:#bbb}
     .comments{display:block!important}
   }
 </style>
@@ -231,7 +294,7 @@
     <div class="wrap">
       <div class="eyebrow">Participant responses &middot; Themed data</div>
       <h1>Cache County Community Forum: <em>what residents said</em></h1>
-      <p class="lede">Every comment participants shared, grouped under the themes that emerged. Each theme's bar shows how much it drew relative to the others in that question; open a theme to read the verbatim responses.</p>
+      <p class="lede">Every comment participants shared, grouped under the themes that emerged. Each theme's bar shows how much it drew relative to the others in that question; open a theme to read the verbatim responses. The second half of this page catalogues the actionable ideas drawn out of those same responses.</p>
       <div class="meta">
         <span><b>Date</b> July 18, 2026</span>
         <span><b>Place</b> Cache County, Utah</span>
@@ -241,15 +304,16 @@
         <div class="stat"><div class="n">4</div><div class="l">questions asked</div></div>
         <div class="stat"><div class="n">34</div><div class="l">themes that emerged</div></div>
         <div class="stat"><div class="n">622</div><div class="l">responses recorded</div></div>
+        <div class="stat"><div class="n">86</div><div class="l">actionable ideas</div></div>
       </div>
     </div>
   </section>
 
-  <section class="guide">
+  <section class="band">
     <div class="wrap">
       <div class="eyebrow on-dark">How to read this</div>
       <h2>Three things to look for.</h2>
-      <p class="intro">Nothing here is paraphrased. Themes were drawn from what people actually said, and the wording inside each one is preserved exactly as it was recorded.</p>
+      <p class="intro">Nothing in the responses is paraphrased. Themes were drawn from what people actually said, and the wording inside each one is preserved exactly as it was recorded.</p>
       <div class="guide-grid">
         <div class="guide-item">
           <div class="demo"><span class="tw"><span class="tw-fill" style="width:78%"></span></span></div>
@@ -270,12 +334,17 @@
     </div>
   </section>
 
-  <nav class="qnav" aria-label="Jump to question">
+  <nav class="qnav" aria-label="Jump to a section">
     <div class="wrap">
       <a class="qchip" href="#Q1a"><span class="h">Q1a</span><span class="t">What do you value most?</span></a>
       <a class="qchip" href="#Q1b"><span class="h">Q1b</span><span class="t">How might AI affect those priorities?</span></a>
       <a class="qchip" href="#Q2"><span class="h">Q2</span><span class="t">What would you do about a community harm?</span></a>
       <a class="qchip" href="#Q3"><span class="h">Q3</span><span class="t">How do we make data-center decisions accountable?</span></a>
+      <span class="qnav-sep" aria-hidden="true"></span>
+      <a class="qchip alt" href="#part1"><span class="h">Part 1</span><span class="t">Policy &amp; governance</span></a>
+      <a class="qchip alt" href="#part2"><span class="h">Part 2</span><span class="t">Running engagement</span></a>
+      <a class="qchip alt" href="#part3"><span class="h">Part 3</span><span class="t">What residents said they'd do</span></a>
+      <a class="qchip alt" href="#part4"><span class="h">Part 4</span><span class="t">Norms &amp; practices</span></a>
     </div>
   </nav>
 
@@ -673,11 +742,179 @@
         </details></div>
     </div>
   </section>
+
+  <section class="band" id="ideas">
+    <div class="wrap">
+      <div class="eyebrow on-dark">The &ldquo;do&rdquo; layer</div>
+      <h2>Actionable ideas residents put on the table.</h2>
+      <p class="intro">Every proposal from the forum that names or implies something someone could actually do &mdash; pulled from all four questions, deduplicated, and grouped by the lever it pulls and who would carry it. Values, concerns, and observations are set aside here.</p>
+      <div class="stats">
+        <div class="stat"><div class="n">57</div><div class="l">actionable now</div></div>
+        <div class="stat"><div class="n">29</div><div class="l">potentially actionable</div></div>
+        <div class="stat"><div class="n">4</div><div class="l">parts</div></div>
+      </div>
+      <div class="key">
+        <span class="k"><span class="dot dot-now"></span> <span><b>Actionable now</b> &mdash; specific enough to draft</span></span>
+        <span class="k"><span class="dot dot-maybe"></span> <span><b>Potentially actionable</b> &mdash; an aim that needs specifying</span></span>
+        <span class="k"><span class="echo" style="margin-left:0">recurring</span> <span><b>Many comments converged here</b></span></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="part1" class="part reveal">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="eyebrow">Part 1</div>
+        <h2>Policy &amp; governance options</h2>
+        <p class="pdesc">Candidate items an assembly could deliberate or officials could enact. The richest vein — most of it from the data-center accountability question.</p>
+        <p class="pcount"><b>43</b> ideas</p>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Mandatory disclosure &amp; transparency</h3>
+          <div class="actors"><span class="actor a-state">State</span><span class="actor a-county">County / local</span><span class="actor a-oper">Operators</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Publish quantified resource use — actual water and power figures, plus total capacity — in plain numbers with no softening adjectives.<span class="echo" title="many comments converged here">recurring</span></span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Require a specific written proposal and a documented impact assessment for each data-center decision.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Disclose the contracts and the counterparties behind a project.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Publish exactly what data is stored and the justification for storing it.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">State the purpose and expected benefits publicly, and show the projected economic-growth figures so residents can weigh them against environmental and resource costs.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Publish the evaluation metrics used to approve or reject a project.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Extend the same transparency to data centers already operating, alongside new ones.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Commit to breach disclosure: tell residents what happens to their data after a breach and whether it can be recovered.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Require plain-language versions of bills and proposals.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Define terms clearly — for example, distinguish a “data center” from a “tech campus.”</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Establish trusted, official sources of information about both the issues and the officials involved.</span></li></ul>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Independent oversight &amp; enforcement</h3>
+          <div class="actors"><span class="actor a-state">State</span><span class="actor a-federal">Federal</span><span class="actor a-county">County / local</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Stand up an independent state oversight committee for AI and data centers.<span class="echo" title="many comments converged here">recurring</span></span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Create an AI / data-center ombudsman.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Appoint a dedicated official responsible for AI and environmental impacts.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Set agreed resource caps for water and power, with real penalties for exceeding them.<span class="echo" title="many comments converged here">recurring</span></span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Require reporting mechanisms: county services versus data-center draw, and state-level resource use and its effect on prices for everyone else.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Keep a public paper trail of every approval, backed by freedom-of-information audits and legal follow-up for any gaps.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Approve in stages with conditions attached at each level, so approval is more granular than one broad yes/no vote.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Impose a mandatory decision-suspension period before major approvals.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Build state-level staff and land-use expertise that smaller cities lack, so decisions don&#x27;t fall to under-resourced local bodies.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Set federal rules on what data centers may store and how that data may be used.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Require open-source software where public systems are involved.</span></li></ul>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Public consent &amp; choice</h3>
+          <div class="actors"><span class="actor a-state">State</span><span class="actor a-county">County / local</span><span class="actor a-oper">Operators</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Secure public consent before residents&#x27; data is stored, and give people a clear way to opt in or out.<span class="echo" title="many comments converged here">recurring</span></span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Make AI opt-in by default across services.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">When a new data center claims to be an improvement on existing ones, publish the comparison and let residents judge whether it justifies building.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Make citizen referendums easier to bring.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Hold policy steady against clear public will rather than reversing it quietly.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Build friction that keeps AI from becoming pervasive by default.</span></li></ul>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Long-term &amp; environmental accountability</h3>
+          <div class="actors"><span class="actor a-state">State</span><span class="actor a-county">County / local</span><span class="actor a-oper">Operators</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Require multi-decade environmental assessments and future-generation impact reports.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Build in a periodic necessity review (“in 20 years, is this still needed?”).</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Assign utility-upgrade and infrastructure costs to the operator so communities don&#x27;t absorb them.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Publish honest long-term pros and cons, including through news outlets.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Decide siting deliberately — where such facilities best belong — before approving them.</span></li></ul>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Official accountability &amp; competence</h3>
+          <div class="actors"><span class="actor a-state">State</span><span class="actor a-county">County / local</span><span class="actor a-resident">Residents</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Require financial disclosures from decision-makers, governed by a standing policy.<span class="echo" title="many comments converged here">recurring</span></span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Surface financial motivations, special interests, and named backers or endorsements — for example on official letterheads.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Require that officials voting on AI or data centers be demonstrably educated on the topic.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Apply a residency requirement so officials live in the region where they make decisions.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Create a way to check whether officials vote in line with their electorate.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Bring community sources of information to officials, on the assumption they may not already have the full picture.</span></li></ul>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Broader / systemic asks</h3>
+          <div class="actors"><span class="actor a-federal">Federal</span><span class="actor a-state">State</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Federal AI regulation, on the view that the field is currently as unregulated as the early internet was.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Reverse Citizens United.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Avoid very large infrastructure megaprojects.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Reconsider water-intensive land uses (the example given was golf courses).</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="part2" class="part tint-b reveal">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="eyebrow">Part 2</div>
+        <h2>How to run engagement</h2>
+        <p class="pdesc">Process-design ideas for how decisions and consultation should be run. Directly relevant to convener and forum design.</p>
+        <p class="pcount"><b>23</b> ideas</p>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Engage early, through the whole process</h3>
+          <div class="actors"><span class="actor a-county">County / local</span><span class="actor a-state">State</span><span class="actor a-conv">Conveners / forum</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Publish the full process and the current stage — a site listing every step and where things stand.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Hold early public meetings explaining what the process will involve and what resources it will take.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Tell residents up front where and when to get involved, well before the final decision.<span class="echo" title="many comments converged here">recurring</span></span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Enforce the notification process already on the books.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Run a “Citizens Academy” to onboard residents into how decisions get made.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Learn from the Box Elder rollout and avoid repeating its speed and opacity.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Drop the “move fast and break things” posture in favor of a stringent, public process.</span></li></ul>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Real meetings with genuine follow-up</h3>
+          <div class="actors"><span class="actor a-county">County / local</span><span class="actor a-state">State</span><span class="actor a-conv">Conveners / forum</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Hold more than one meeting so more than a handful of people can be heard.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Have officials publicly answer the questions residents submit.<span class="echo" title="many comments converged here">recurring</span></span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">When officials can&#x27;t answer, require them to return with answers at a later meeting.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Convene expert panels in public forums to give balanced information on impacts.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Require officials to meet residents in person, modeled on forums like this one.</span></li></ul>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Make input accessible to everyone</h3>
+          <div class="actors"><span class="actor a-county">County / local</span><span class="actor a-state">State</span><span class="actor a-conv">Conveners / forum</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Offer many input channels — website Q&amp;A and input forms, QR codes, Google forms, voice notes, phone and mail-in polls.<span class="echo" title="many comments converged here">recurring</span></span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Reach people who are uninformed or indifferent, alongside those already engaged.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Broadcast widely — newspapers, billboards, social media, video, TikTok and Instagram — modeled on Nibley&#x27;s signs-and-booths approach.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Design explicitly for older and offline residents, and avoid overloading anyone with forms.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Maintain a published list of reliable experts residents can contact with questions.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Create and share a coordinated calendar of all data-center meeting and approval dates across cities.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Set an information floor — a real website, more than a Facebook page — and keep agendas posted and current.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Run periodic satisfaction surveys of officials (e.g. every six months).</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Provide AI-queryable public information.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Support grassroots organizations as participation infrastructure, and set a precedent other counties can follow.</span></li></ul>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Civic education</h3>
+          <div class="actors"><span class="actor a-conv">Conveners / forum</span><span class="actor a-county">County / local</span><span class="actor a-state">State</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Create community curriculum on how government operates and how to engage.</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="part3" class="part tint-c reveal">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="eyebrow">Part 3</div>
+        <h2>What residents said they&#x27;d do</h2>
+        <p class="pdesc">The civic-action repertoire people named for themselves — the demand-side energy a convener can organize around.</p>
+        <p class="pcount"><b>12</b> ideas</p>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Organize and build collective power</h3>
+          <div class="actors"><span class="actor a-resident">Residents</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Form or join a group large enough that it can&#x27;t be ignored, and build a movement.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Become a county or state delegate.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Volunteer, and donate time, money, or resources to groups working the issue.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Bring people together across disagreement around shared concerns.</span></li></ul>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Engage officials directly</h3>
+          <div class="actors"><span class="actor a-resident">Residents</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Email, call, and write letters to representatives; ask questions of leaders.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Bring proposed solutions along with concerns.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Show up — caucuses, town halls, city-council meetings.</span></li></ul>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Inform and persuade</h3>
+          <div class="actors"><span class="actor a-resident">Residents</span><span class="actor a-conv">Conveners / forum</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Go to primary sources and verify across several ideologically varied sources before reacting.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Talk face-to-face with neighbors, friends, and family to spread accurate information.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Make a short film with verified information about an issue.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Make local information easier to find and research easier to do.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Work with influencers to reach more people.</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="part4" class="part tint-d reveal">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="eyebrow">Part 4</div>
+        <h2>Norms &amp; personal practices</h2>
+        <p class="pdesc">Dialogue norms and healthy-AI-use practices. Useful as input for facilitation design and any public messaging, less so as policy.</p>
+        <p class="pcount"><b>8</b> ideas</p>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Deliberation &amp; dialogue norms</h3>
+          <div class="actors"><span class="actor a-resident">Residents</span><span class="actor a-conv">Conveners / forum</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Keep civil discourse actually civil — no talking over or shouting down.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Humanize across difference; drop identity terms that “other” people, and help others use humanizing language.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Listen to multiple sides, stay open, and steer clear of echo chambers and monoculture.</span></li></ul>
+      </div>
+      <div class="cluster">
+        <div class="cl-head">
+          <h3>Household &amp; community AI practices</h3>
+          <div class="actors"><span class="actor a-resident">Residents</span></div>
+        </div>
+        <ul class="items"><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Turn to friends and counselors for relationships and emotional support, keeping AI out of that role.</span></li><li><span class="dot dot-now" aria-hidden="true"></span><span class="itxt">Model connection for children; adults prioritize in-person time.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Teach fundamentals first, and don&#x27;t let AI do children&#x27;s homework.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Teach kids to use AI accurately while still thinking for themselves, pitfalls included.</span></li><li><span class="dot dot-maybe" aria-hidden="true"></span><span class="itxt">Deliberately keep doing things that don&#x27;t rely on AI.</span></li></ul>
+      </div>
+      <p class="caveat">Synthesized from the verbatim responses above: wording is condensed and near-duplicates merged. The catalogue names what was said, and makes no claim about feasibility, cost, or legal authority.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <div class="tag">Themed forum data &mdash; all wording preserved verbatim. A program of the Association for Civic Infrastructure.</div>
+    <div class="tag">Forum responses are preserved verbatim; the actionable-ideas catalogue is a synthesis of them. A program of the Association for Civic Infrastructure.</div>
     <div class="links">
       <a href="https://utah.bloomproject.us">Utah</a>
       <a href="https://oregon.bloomproject.us">Central Oregon</a>
